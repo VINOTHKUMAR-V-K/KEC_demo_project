@@ -7,11 +7,12 @@ var {
   decreaseQty,
   removeFromCart,
 } = require("../Controller/cartController");
+var { authMiddleware } = require("../middleware/authMiddleware");
 
-router.post("/", getCart);
-router.post("/add", addToCart);
-router.put("/increase/:id", increaseQty);
-router.put("/decrease/:id", decreaseQty);
-router.delete("/remove/:id", removeFromCart);
+router.post("/", authMiddleware, getCart);
+router.post("/add", authMiddleware, addToCart);
+router.put("/increase/:id", authMiddleware, increaseQty);
+router.put("/decrease/:id", authMiddleware, decreaseQty);
+router.delete("/remove/:id", authMiddleware, removeFromCart);
 
 module.exports = router;
