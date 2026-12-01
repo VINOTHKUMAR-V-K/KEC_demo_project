@@ -1,6 +1,5 @@
 let jwt = require("jsonwebtoken");
 let userModel = require("../Model/userSchema");
-
 const authMiddleware = async (req, res, next) => {
   if (
     req.headers.authorization &&
@@ -13,8 +12,7 @@ const authMiddleware = async (req, res, next) => {
       req.user = await userModel.findById(decoded.id);
       if (!req.user) {
         return res.status(401).json({ message: "User not found" });
-      }
-      
+      } 
       next();
     } catch (error) {
       res.status(401).json({ message: "Invalid token" ,err:error.message});

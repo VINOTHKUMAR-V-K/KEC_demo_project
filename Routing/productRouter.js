@@ -14,4 +14,5 @@ router.get("/", getProduct);
 router.get("/:id", getProductById);
 router.put("/:id", authMiddleware,adminMiddleware, getProductByIdAndUpdate);
 router.delete("/:id", authMiddleware,adminMiddleware, getProductByIdAndDelete);
+
 module.exports = router;
